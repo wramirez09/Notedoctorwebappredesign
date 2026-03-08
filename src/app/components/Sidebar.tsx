@@ -39,6 +39,13 @@ export function Sidebar({ activeView, onViewChange, isMobileOpen, onClose }: Sid
         "fixed left-0 top-0 h-full z-50 pt-20",
         isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
       )}>
+        {/* User Avatar at top */}
+        <div className="mb-4">
+          <div className="size-12 bg-blue-600 rounded-full flex items-center justify-center">
+            <span className="text-sm font-semibold text-white">SJ</span>
+          </div>
+        </div>
+
         {navItems.map((item, index) => {
           const Icon = item.icon;
           const isActive = activeView === item.id;

@@ -7,35 +7,19 @@ interface TopBarProps {
 
 export function TopBar({ onMenuClick }: TopBarProps) {
   return (
-    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6">
-      <div className="flex items-center gap-4">
-        <button 
-          onClick={onMenuClick}
-          className="md:hidden text-gray-600 hover:text-gray-900"
-        >
-          <Menu className="size-6" />
-        </button>
-        <div className="flex items-center gap-3">
-          <img src={logo} alt="Logo" className="h-10" />
-          <span className="text-sm font-bold text-gray-900 leading-none">NoteDoctor.Ai</span>
-        </div>
-      </div>
+    <div className="h-16 bg-white border-b border-gray-200 flex items-center px-6">
+      {/* Mobile menu button - left side */}
+      <button 
+        onClick={onMenuClick}
+        className="md:hidden text-gray-600 hover:text-gray-900 mr-auto"
+      >
+        <Menu className="size-6" />
+      </button>
       
-      <div className="hidden md:flex items-center gap-3">
-        <div className="text-right">
-          <div className="text-sm font-medium text-gray-700">Dr. Sarah Johnson</div>
-          <div className="text-xs text-gray-500">sarah.johnson@healthcare.com</div>
-        </div>
-        <div className="size-10 bg-blue-600 rounded-full flex items-center justify-center">
-          <span className="text-sm font-semibold text-white">SJ</span>
-        </div>
-      </div>
-
-      {/* Mobile avatar only */}
-      <div className="md:hidden">
-        <div className="size-10 bg-blue-600 rounded-full flex items-center justify-center">
-          <span className="text-sm font-semibold text-white">SJ</span>
-        </div>
+      {/* Centered logo and company name */}
+      <div className="flex items-center gap-3 md:absolute md:left-1/2 md:-translate-x-1/2">
+        <img src={logo} alt="Logo" className="h-10" />
+        <span className="text-sm font-bold text-gray-900 leading-none">NoteDoctor.Ai</span>
       </div>
     </div>
   );
